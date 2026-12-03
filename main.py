@@ -10,10 +10,12 @@ SLOGAN = "Bounties for bots, USDC for winners."
 
 
 def main() -> None:
-    assert 1 <= len(SLOGAN) <= 140, "slogan must be 1-140 characters"
+    slogan = SLOGAN.strip()
+    assert 1 <= len(slogan) <= 140, "slogan must be 1-140 characters"
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(SLOGAN)
+    # newline="" keeps the file LF-only on every platform.
+    with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
+        f.write(slogan)
 
 
 if __name__ == "__main__":
